@@ -1,0 +1,467 @@
+/* --- Global Styles & Variables --- */
+:root {
+    --buffet-red: #D32F2F; /* A vibrant red */
+    --buffet-yellow: #FFD700; /* A golden yellow */
+    --buffet-white: #FFFFFF;
+    --buffet-light-gray: #f4f4f4;
+    --text-dark: #333;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--buffet-white);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* --- Header & Navigation --- */
+header {
+    background-color: var(--buffet-red);
+    padding: 1rem 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+nav ul li a {
+    color: var(--buffet-white);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1em;
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    background-color: var(--buffet-yellow);
+    color: var(--buffet-red);
+}
+
+/* --- Brand Header (Restaurant Name) --- */
+.brand-header {
+    background-color: var(--buffet-yellow);
+    color: var(--buffet-red);
+    text-align: center;
+    padding: 3rem 1rem;
+    border-bottom: 8px solid var(--buffet-red);
+    margin-bottom: 25px;
+}
+
+.brand-header h1 {
+    font-size: 3.5em;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.brand-header p {
+    font-size: 1.5em;
+    font-style: italic;
+}
+
+/* --- Index Page: Slideshow --- */
+.slideshow-viewport {
+    width: 100%;
+    height: 450px; /* Fixed height for the slideshow */
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.slideshow-track {
+    display: flex;
+    width: 300%; /* For 3 images, each taking 100% of the viewport */
+    height: 100%;
+    animation: slideLoop 12s infinite ease-in-out; /* 4s per image + 4s transition */
+}
+
+.slideshow-track img {
+    width: 33.33%; /* Each image segment of the 300% track */
+    height: 100%;
+    object-fit: cover;
+    flex-shrink: 0; /* Prevent images from shrinking */
+}
+
+@keyframes slideLoop {
+    0%, 29% { transform: translateX(0); }            /* Display image 1 */
+    33%, 62% { transform: translateX(-33.33%); }    /* Display image 2 */
+    66%, 95% { transform: translateX(-66.66%); }    /* Display image 3 */
+    100% { transform: translateX(0); }               /* Reset for loop */
+}
+
+/* --- Index Page: Feature Boxes --- */
+.feature-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 40px 5%;
+    flex-wrap: wrap; /* Allows items to wrap on smaller screens */
+}
+
+.feature-item {
+    flex: 1 1 280px; /* Allows flexibility but maintains min-width */
+    text-align: center;
+    text-decoration: none;
+    color: var(--text-dark);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.feature-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.img-box {
+    width: 100%;
+    height: 200px; /* Fixed height for consistent image box size */
+    background-color: var(--buffet-light-gray);
+    border: 5px solid var(--buffet-yellow);
+    box-sizing: border-box; /* Include padding and border in element's total width and height */
+    overflow: hidden;
+}
+
+.img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.feature-text-box {
+    background-color: var(--buffet-red);
+    color: var(--buffet-white);
+    padding: 15px 10px;
+    border-radius: 0 0 8px 8px;
+}
+
+.feature-text-box h3 {
+    margin-top: 0;
+    margin-bottom: 5px;
+    font-size: 1.4em;
+}
+
+.feature-text-box p {
+    margin: 0;
+    font-size: 0.9em;
+}
+
+/* --- Offer Page: Grid Layout --- */
+.offer-grid {
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.text-row, .desc-row {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.offer-box, .offer-desc-box {
+    flex: 1 1 300px; /* Flexible but maintains a minimum width */
+    padding: 25px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.offer-box {
+    background: var(--buffet-yellow);
+    border: 2px solid var(--buffet-red);
+    color: var(--buffet-red);
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.offer-desc-box {
+    background: var(--buffet-red);
+    color: var(--buffet-white);
+    font-size: 1.1em;
+    line-height: 1.7;
+}
+
+.menu-btn-container {
+    text-align: center;
+    margin-top: 50px;
+    padding: 25px 30px;
+    background: var(--buffet-yellow);
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    display: inline-block; /* To center the block itself */
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.menu-btn-container a {
+    color: var(--buffet-red);
+    text-decoration: none;
+    font-weight: bolder;
+    font-size: 1.8em;
+    padding: 10px 20px;
+    transition: color 0.3s ease;
+}
+
+.menu-btn-container a:hover {
+    color: #a02020; /* Darker red on hover */
+}
+
+/* --- Food Page: 4 Columns --- */
+.food-columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Responsive 4 columns */
+    gap: 30px;
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.column {
+    background: var(--buffet-light-gray);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    border-top: 8px solid var(--buffet-red);
+}
+
+.column h3 {
+    text-align: center;
+    color: var(--buffet-red);
+    font-size: 1.8em;
+    margin-top: 0;
+    margin-bottom: 25px;
+    border-bottom: 2px solid var(--buffet-yellow);
+    padding-bottom: 10px;
+}
+
+.food-card {
+    background: var(--buffet-white);
+    margin-bottom: 18px;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.food-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.food-card img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    display: block;
+    border-bottom: 1px solid var(--buffet-light-gray);
+}
+
+.food-card p {
+    text-align: center;
+    font-weight: bold;
+    color: var(--text-dark);
+    margin: 10px 0;
+    padding: 0 10px;
+}
+
+/* --- Drinks Page: Slideshow with Captions --- */
+.drinks-slideshow-container {
+    position: relative;
+    width: 90%;
+    max-width: 800px;
+    margin: 40px auto;
+    overflow: hidden;
+    border: 8px solid var(--buffet-red);
+    background-color: var(--buffet-yellow);
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+.drink-slide {
+    display: none; /* Hidden by default, JS will manage display */
+    text-align: center;
+    padding-bottom: 20px; /* Space for the caption */
+}
+
+.drink-slide.active {
+    display: block;
+}
+
+.drink-slide img {
+    width: 100%;
+    height: auto;
+    max-height: 450px;
+    object-fit: contain; /* Ensures the whole image is visible */
+    background-color: var(--buffet-white); /* Background for images to stand out */
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.drink-caption {
+    background: var(--buffet-red);
+    color: var(--buffet-white);
+    padding: 20px 15px;
+    margin-top: -5px; /* Pulls it up slightly to blend with image */
+    border-radius: 0 0 10px 10px; /* Rounded corners only at the bottom */
+}
+
+.drink-caption h3 {
+    margin-top: 0;
+    font-size: 1.8em;
+    margin-bottom: 10px;
+}
+
+.drink-caption p {
+    font-size: 1.1em;
+    margin: 0;
+}
+
+/* Slideshow navigation dots */
+.slideshow-nav-dots {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.dot {
+    height: 15px;
+    width: 15px;
+    margin: 0 7px;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+    transition: background-color 0.6s ease;
+    cursor: pointer;
+    border: 2px solid var(--buffet-red);
+}
+
+.dot.active {
+    background-color: var(--buffet-yellow);
+    border-color: var(--buffet-red);
+}
+
+/* --- Footer --- */
+footer {
+    background-color: var(--text-dark);
+    color: var(--buffet-white);
+    text-align: center;
+    padding: 1.5rem 0;
+    margin-top: 60px;
+    font-size: 0.9em;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 1024px) {
+    .brand-header h1 {
+        font-size: 3em;
+    }
+    .food-columns {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 25px;
+    }
+}
+
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+        gap: 10px;
+    }
+    nav ul li a {
+        padding: 6px 10px;
+        font-size: 1em;
+    }
+    .brand-header h1 {
+        font-size: 2.5em;
+    }
+    .brand-header p {
+        font-size: 1.2em;
+    }
+    .feature-container {
+        flex-direction: column;
+        align-items: center;
+        padding: 30px 5%;
+    }
+    .feature-item {
+        width: 80%; /* Takes more width on smaller screens */
+        max-width: 350px;
+    }
+    .text-row, .desc-row {
+        flex-direction: column;
+        align-items: center;
+    }
+    .offer-box, .offer-desc-box {
+        width: 90%;
+        max-width: 400px;
+    }
+    .food-columns {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); /* 2 columns on tablet */
+        gap: 20px;
+    }
+    .drinks-slideshow-container {
+        width: 95%;
+    }
+}
+
+@media (max-width: 480px) {
+    .brand-header h1 {
+        font-size: 2em;
+    }
+    .brand-header p {
+        font-size: 1em;
+    }
+    .feature-item {
+        width: 95%;
+    }
+    .food-columns {
+        grid-template-columns: 1fr; /* Single column on mobile */
+    }
+    .column {
+        padding: 15px;
+    }
+    .column h3 {
+        font-size: 1.5em;
+    }
+    .menu-btn-container a {
+        font-size: 1.3em;
+    }
+}
+
+/* --- Offer Page: Image Row --- */
+.img-row {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+}
+
+.offer-img-box {
+    flex: 1 1 300px; /* Matches the width of your text boxes */
+    border: 4px solid var(--buffet-yellow);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    background-color: var(--buffet-light-gray);
+}
+
+.offer-img-box img {
+    width: 100%;
+    height: 250px; /* Keeps all images the exact same height */
+    object-fit: cover; /* Prevents the images from squishing */
+    display: block;
+}
